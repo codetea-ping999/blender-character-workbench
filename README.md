@@ -2,7 +2,7 @@
 
 **Seven independent upstream tools, one evidence-led character workflow.**
 
-[日本語](README.ja.md) · [Source catalog](docs/CATALOG.en.md) · [Review gates](docs/QA.md) · [Security and licensing](docs/SECURITY.md)
+[日本語](README.ja.md) · [Source catalog](docs/CATALOG.en.md) · [Review gates](docs/QA.md) · [Security and licensing](docs/SECURITY.md) · [12 character/rig/motion research references](docs/CHARACTER_RIG_MOTION_REFERENCES.md)
 
 A curated, read-only adoption kit for character mesh repair, quad retopology, material maps, layered painting, secondary bone motion and lighting. Intended for AI-assisted Blender workflows, not a Blender plug-in bundle. The seven upstream repositories are referenced at reviewed commits; source and binaries are not included. All runtime and interoperability claims remain untested.
 
