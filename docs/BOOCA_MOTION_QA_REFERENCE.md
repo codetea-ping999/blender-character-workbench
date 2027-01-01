@@ -1,0 +1,26 @@
+# Booca All Sports — movement reference and animation QA / 動作資料・モーションの検証
+
+Reviewed 2027-01-01 JST. **Reference only**, not imported or run. No model, motion file, or upstream code redistributed. No medical/anatomical/training assessment.
+
+- [Upstream](https://github.com/marcohildebrandmh-ops/booca-all-sports), pinned [e373472cfe7cc2fc778bafc977fcfb6d501e31ff](https://github.com/marcohildebrandmh-ops/booca-all-sports/tree/e373472cfe7cc2fc778bafc977fcfb6d501e31ff).
+- [README](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/README.md): reports 414 sports and 1,928 motions, 66-joint rig, browser-based joint angle/muscle visualization, local MCP refinement. Most clips are hand-authored, only ~170 use recordings. Only 65 motions were compared against published joint-angle studies; some were subsequently fitted. Muscle labels are evidence categories for muscle values, not validation of motion trajectories or personalized strength. Most values are calculated. [Disclaimer](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/DISCLAIMER.md) explicitly excludes medical use and reference-data claims.
+- [Code license](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/LICENSE) Apache-2.0; [data license](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/LICENSE-DATA) CC BY 4.0. [Third-party notices](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/THIRD_PARTY.md) include CMU motion recordings with separate credit/no resale conditions, cyclist motion datasets, AI-generated/reworked figures, CC0/CC BY assets and libraries. Verify the exact clip provenance, rights, attribution, modifications, and commercial redistribution terms before selecting assets. No assumption all data under a single permissive grant.
+
+## Primary value: QA procedure before large clip imports
+
+The pinned [motion-gauntlet skill](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/.claude/skills/motion-gauntlet/SKILL.md) and [check.py](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/tools/check.py) describe checks for wrist orientation, forearm twisting, overlaps, joint limits, feet/balance and bilateral symmetry, plus independent image review. Static source of check.py dispatches subprocesses; dependency/source/permissions review is needed before any execution. The numerical criteria are project-specific animation heuristics, not medical reference standards. This procedure is the strongest generalizable idea: inspect the actual rendered motion, not only a passing automated check.
+
+Suggested isolated qualification on an owned generic synthetic humanoid, with noncombat locomotion:
+1. Capture baseline rest, walk, turn, simple weight shift and arm gesture; hold identity/geometry/rest pose fixed.
+2. If importing a specific authorized clip, check coordinate system, scale, source/rest orientation, joint mapping, hips/root and interpolation. The [football export](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/export/README.md) describes a 22-bone skeleton, 60 fps glTF clips, root path, paired-player timing and separate verification metadata. The 1,928 browser motions are not all documented as ready-to-use GLB clips. Start with a benign single-person movement; reject unsupported mappings.
+3. Check ankle/foot contact timing, slide distance during plant, visible ground intersection, arm/wrist twist, joint continuity, balance/weight shift, body/clothing/hair overlap. Thresholds are animation acceptance targets adapted to the character, not universal bodily limits.
+4. Compare actual exported/reimported animation at matched camera/lighting, start/middle/end and several motion phases. Review close-up hands/forearms/feet and front/side/back; verify no time discontinuity. Independent reviewer sees only target and output, not builder's self-score.
+5. Preserve successful baseline, source hashes, rejected variants, clip provenance and before/after evidence; only adopt when both numeric and perceptual gates pass. Do not change current Studio or avatar files before qualification.
+
+## Dependencies and boundaries
+
+[Studio MCP instructions](https://github.com/marcohildebrandmh-ops/booca-all-sports/blob/e373472cfe7cc2fc778bafc977fcfb6d501e31ff/studio/README.md) describe Python 3.10+, mcp/NumPy/SciPy, Node/Playwright for image previews, local edits and undo. Direct new motion generation is explicitly limited; the server refines existing clips. It can write motion edits, and user AI access may still cost money/send data. Review .mcp.json, code, pins and outbound traffic before registering; isolate test assets, no personal camera, no auto-install, no global configuration. Browser local processing and no uploads are author claims, not this workbench's runtime/privacy test.
+
+## 日本語
+
+歩き・走り・姿勢・重心移動の参考と、足滑り、手首のひねり、関節や衣装の貫通を厳しく調べる検証方法に価値がある。筋肉の色や値は推定が大半で、解剖学的・医学的な正しさは保証しない。収録モーションをそのまま全て移植できるわけではなく、既存のアバターの骨格規約と比率に合わせたリターゲット・実レンダリング検証が必要。まず既存のモーションを比較する評価手順として利用候補とし、データやMCP導入は別検証する。
