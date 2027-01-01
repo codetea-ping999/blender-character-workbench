@@ -2,7 +2,7 @@
 
 **キャラクター制作を、7つの独立技術と品質ゲートで整理。**
 
-[English](README.md) · [7件の詳細・固定コミット](docs/CATALOG.ja.md) · [検証手順](docs/QA.md) · [権限・ライセンス](docs/SECURITY.md)
+[English](README.md) · [7件の詳細・固定コミット](docs/CATALOG.ja.md) · [検証手順](docs/QA.md) · [権限・ライセンス](docs/SECURITY.md) · [造形・材質・リグ・動作12候補](docs/CHARACTER_RIG_MOTION_REFERENCES.md)
 
 AIによるBlender制作のためのリポジトリ集約・実機検証計画キットです。メッシュ修復、四角形化、高さ/法線マップ、レイヤー塗装、ボーン揺れ、照明を用途別に整理。7件の上流URL・レビュー対象コミットを固定しています。実機でのインストール・稼働・組合せは未検証です。
 
