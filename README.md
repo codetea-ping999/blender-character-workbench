@@ -45,3 +45,7 @@ Plans are **review only**; pending evidence never means success. The target is a
 ## License and scope
 
 MIT applies only to the original workbench code and documentation. Each upstream has its own licensing and distribution terms. No upstream code, model, texture, asset, binaries or README copies are redistributed. No affiliation or endorsement is implied.
+
+## Supplemental research
+
+[Lightweight soft-body and secondary motion](docs/SOFT_BODY_REFERENCE.md) — pinned, reference-only; no runtime or upstream assets added.
